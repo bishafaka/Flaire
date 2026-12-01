@@ -18,7 +18,7 @@ public class DisplaySlot : Interactable
 			if(IsOccupied)
 				return;
 			Food item=playerController.HeldItem;
-			if(item==null||item.CurrentStage!=Food.Stage.Cooked)
+			if(item==null || item.CurrentStage!=Food.Stage.Cooked)
 				return;
 			GameObject product=playerController.DisplayHeldRecipe();
 			if(product==null)
