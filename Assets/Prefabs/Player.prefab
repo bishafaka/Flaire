@@ -226,6 +226,7 @@ GameObject:
   - component: {fileID: 3851462388187327966}
   - component: {fileID: 2515953460014247548}
   - component: {fileID: 5153761914324740760}
+  - component: {fileID: 3488745423141259949}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -336,6 +337,14 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!81 &3488745423141259949
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6041240297330826923}
+  m_Enabled: 1
 --- !u!1 &7281242599766831818
 GameObject:
   m_ObjectHideFlags: 0
