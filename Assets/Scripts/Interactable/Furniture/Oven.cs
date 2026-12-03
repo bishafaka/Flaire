@@ -1,11 +1,9 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
-public class Oven : Interactable
+public class Oven : Furniture
 {
 	[SerializeField] float timeToCook=5.0f;
-	[SerializeField] Slider ovenSlider;
 	[SerializeField] Transform ovenTray;
 	PlayerController playerController;
 	bool isCooking=false;
@@ -13,13 +11,7 @@ public class Oven : Interactable
 
 	// GETTERS
 	public bool IsOccupied => inOvenProduct!=null;
-	void Awake()
-	{
-		ovenSlider.gameObject.SetActive(false);
-		ovenSlider.minValue=0f;
-		ovenSlider.maxValue=timeToCook;
-		ovenSlider.value=0f;
-	}
+
 	public override void Interact()
 	{
 		base.Interact();
@@ -57,17 +49,16 @@ public class Oven : Interactable
 	IEnumerator CookFood(Food item)
 	{
 		isCooking=true;
-		ovenSlider.gameObject.SetActive(true);
-		ovenSlider.value=0f;
+		item.SliderOn();
 		float sliderValue=0f;
 		while(sliderValue<timeToCook)
 		{
 			sliderValue+=Time.deltaTime;
-			ovenSlider.value=sliderValue;
+			item.Slider.value=Mathf.Clamp01(sliderValue/timeToCook);
 			yield return null;
 		}
-		ovenSlider.value=timeToCook;
-		ovenSlider.gameObject.SetActive(false);
+		item.Slider.value=1f;
+		item.SliderOff();
 		item.SetStage(Food.Stage.Cooked);
 		isCooking=false;
 	}

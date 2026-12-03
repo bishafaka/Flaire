@@ -135,7 +135,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d482de2275c6464da0d951d00d5674a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisplaySlot
-  type: 5
 --- !u!65 &3425937705053677417
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -204,7 +203,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba75a417e5a845041a2586f493e8fece, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Display
-  type: 5
+  furnitureID: a9df909439
+  category: 2
   slots:
   - {fileID: 8505908478625583091}
   - {fileID: 3053810880383727886}
@@ -253,7 +253,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d482de2275c6464da0d951d00d5674a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DisplaySlot
-  type: 5
 --- !u!65 &1196499245037382620
 BoxCollider:
   m_ObjectHideFlags: 0

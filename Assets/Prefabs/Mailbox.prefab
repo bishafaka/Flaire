@@ -67,7 +67,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8603ab2eb7e4aa4ab6d0779756b49e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mailbox
-  type: 0
+  furnitureID: 62e759dbae
+  category: 1
   uiController: {fileID: 0}
 --- !u!1 &1546463019994676569
 GameObject:

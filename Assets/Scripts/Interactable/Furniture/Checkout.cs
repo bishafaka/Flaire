@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Checkout : Interactable
+public class Checkout : Furniture
 {
 
 	public override void Interact()
