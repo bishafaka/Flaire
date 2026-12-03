@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Oven : Interactable
+public class Oven : Furniture
 {
 	[SerializeField] float timeToCook=5.0f;
 	[SerializeField] Slider ovenSlider;

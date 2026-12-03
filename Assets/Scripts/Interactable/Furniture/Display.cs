@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Display : Interactable
+public class Display : Furniture
 {
 	[Header("Display Slots")]
 	[SerializeField] DisplaySlot[] slots;

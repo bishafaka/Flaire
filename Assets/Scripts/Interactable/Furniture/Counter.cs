@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Counter : Interactable
+public class Counter : Furniture
 {
 	[SerializeField] float timeToPrepare=1.0f;
 	[SerializeField] Slider counterSlider;
