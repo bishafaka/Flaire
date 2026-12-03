@@ -1,21 +1,15 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Counter : Furniture
 {
 	[SerializeField] float timeToPrepare=1.0f;
-	[SerializeField] Slider counterSlider;
 	PlayerController playerController;
 	bool isPreparing=false;
 	InputManager inputManager;
 	void Awake()
 	{
 		inputManager=GameManager.Instance.InputManager;
-		counterSlider.gameObject.SetActive(false);
-		counterSlider.minValue=0f;
-		counterSlider.maxValue=timeToPrepare;
-		counterSlider.value=0f;
 	}
 	public override void Interact()
 	{
@@ -36,17 +30,16 @@ public class Counter : Furniture
 	{
 		isPreparing=true;
 		inputManager.SetPlayerState(InputManager.PlayerState.Cinematic);
-		counterSlider.gameObject.SetActive(true);
-		counterSlider.value=0f;
+		item.SliderOn();
 		float sliderValue=0f;
 		while(sliderValue<timeToPrepare)
 		{
 			sliderValue+=Time.deltaTime;
-			counterSlider.value=sliderValue;
+			item.Slider.value=Mathf.Clamp01(sliderValue/timeToPrepare);
 			yield return null;
 		}
-		counterSlider.value=timeToPrepare;
-		counterSlider.gameObject.SetActive(false);
+		item.Slider.value=1f;
+		item.SliderOff();
 		item.SetStage(Food.Stage.Raw);
 		isPreparing=false;
 		inputManager.SetPlayerState(InputManager.PlayerState.Player);
